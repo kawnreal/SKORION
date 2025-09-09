@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Yönetici Paneli</h1>
+            <a href="{{ url_for('admin_logout') }}" class="logout-btn">Çıkış Yap</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="admin-section">
+            <h3>Yeni Lisans Oluştur</h3>
+            <form action="{{ url_for('create_license') }}" method="POST" class="form-container admin-form">
+                <input type="number" name="coins" placeholder="Başlangıç Coin Miktarı" value="10" required>
+                <button type="submit">Oluştur</button>
+            </form>
+        </div>
+
+        <div class="admin-section">
+            <h3>Mevcut Lisansa Coin Ekle</h3>
+            <form action="{{ url_for('add_coins') }}" method="POST" class="form-container admin-form">
+                <input type="text" name="license_key" placeholder="Lisans Anahtarı" required>
+                <input type="number" name="coins_to_add" placeholder="Eklenecek Coin" required>
+                <button type="submit">Ekle</button>
+            </form>
+        </div>
+
+        <div class="admin-section">
+            <h3>Mevcut Lisanslar</h3>
+            <div class="license-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Lisans Anahtarı</th>
+                            <th>Kalan Coin</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for key, data in licenses.items() %}
+                        <tr>
+                            <td>{{ key }}</td>
+                            <td>{{ data.coins }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="2">Henüz lisans oluşturulmadı.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

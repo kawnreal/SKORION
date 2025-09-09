@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Maç Analiz Motoru</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Yapay Zekâ Destekli Maç Analizi</h1>
+            <div class="user-info">
+                <span id="coin-counter">Kalan Hak: {{ coins }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Çıkış Yap</a>
+            </div>
+        </div>
+        <p>Analiz etmek istediğiniz takımların isimlerini girin.</p>
+        <div class="form-container">
+            <input type="text" id="team1" placeholder="Ev Sahibi Takım">
+            <span class="vs">vs</span>
+            <input type="text" id="team2" placeholder="Deplasman Takımı">
+            <button id="analyzeBtn">Analiz Et</button>
+        </div>
+        <div id="loader" class="loader" style="display: none;"></div>
+        <div id="result" class="result-container"></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
